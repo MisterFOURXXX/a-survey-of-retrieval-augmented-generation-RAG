@@ -13,12 +13,7 @@
 
 ## Abstract
 
-This repository is a **reproducible empirical survey** of Retrieval-Augmented Generation (RAG) pipelines. It provides a modular, configuration-driven implementation built on LangChain that decomposes RAG into eight first-class stages: data ingestion, chunking, embedding, vector stores, retrieval, generation and prompt engineering, conversation memory, and evaluation. Each stage is implemented behind a uniform factory interface, driven entirely by a YAML configuration file, and exercised through thirteen reproducible experiment notebooks on real datasets (arXiv abstracts, Drake lyrics, and a resume corpus). The work is positioned as a **systems-level empirical survey of the RAG design space**: rather than proposing a new retrieval algorithm, it characterises the design choices, trade-offs, and failure modes at every stage of the pipeline under a fixed evaluation protocol. Designed to be the retrieval-augmented generation companion to the broader LLM engineering survey series, this repository makes four main contributions:
-
-* **Unified implementation:** A modular codebase spanning four loader families, six splitter strategies, four embedding providers, two vector stores, four retrieval strategies, nine prompt templates, and eleven evaluation metrics.
-* **Distance metric comparison:** A side-by-side evaluation of cosine, inner product, and L2 distance metrics on both FAISS and Chroma.
-* **Structured evaluation framework:** Comprehensive benchmarking based on the RAG Triad (Context Relevance, Faithfulness, Answer Relevance), ranking metrics (Hit@K, MRR, nDCG), and semantic metrics (BERTScore, NLI, perplexity).
-* **Reproducible engineering pipeline:** End-to-end reproducibility featuring secrets separated from configuration, a RAG pipeline facade, and a Makefile-driven build path.
+This repository is a **reproducible empirical survey** of Retrieval-Augmented Generation (RAG) pipelines. It provides a modular, configuration-driven implementation built on LangChain that decomposes RAG into eight first-class stages: data ingestion, chunking, embedding, vector stores, retrieval, generation and prompt engineering, conversation memory, and evaluation. Each stage is implemented behind a uniform factory interface, driven entirely by a YAML configuration file, and exercised through thirteen reproducible experiment notebooks on real datasets (arXiv abstracts, Drake lyrics, and a resume corpus). The work is positioned as a **systems-level empirical survey of the RAG design space**: rather than proposing a new retrieval algorithm, it characterises the design choices, trade-offs, and failure modes at every stage of the pipeline under a fixed evaluation protocol. 
 
 ---
 
@@ -96,24 +91,14 @@ The pipeline decomposes into eight stages. Each is a first-class concern in this
 
 This repository is a **survey as an artefact**: it implements every stage, exposes every design choice as a configuration knob, and provides reproducible experiment notebooks so that the reader can measure the trade-offs directly rather than reading about them abstractly.
 
-### 1.1 Motivation
+### 1.1 Motivation and Objective
 
-Retrieval-Augmented Generation grounds large language models in external evidence, reducing hallucination and enabling answers about data the model was never trained on. However, a RAG pipeline spans eight distinct stages — ingestion, chunking, embedding, vector stores, retrieval, generation and prompting, conversation memory, and evaluation — each with its own heterogeneous design choices and failure modes. Existing implementations often conflate these stages or lack a shared evaluation protocol, making it difficult to compare chunking strategies, embedding providers, distance metrics, retrieval methods, and prompt templates on a common footing. This repository addresses that need with a modular, configuration-driven workbench where every stage and design choice is exposed as a runnable, reproducible experiment.
+Retrieval-Augmented Generation grounds large language models in external evidence, reducing hallucination and enabling answers about data the model was never trained on. However, a RAG pipeline spans eight distinct stages — ingestion, chunking, embedding, vector stores, retrieval, generation and prompting, conversation memory, and evaluation — each with its own heterogeneous design choices and failure modes. Existing implementations often conflate these stages or lack a shared evaluation protocol, making it difficult to compare chunking strategies, embedding providers, distance metrics, retrieval methods, and prompt templates on a common footing. This repository addresses that need with a modular, configuration-driven workbench where every stage and design choice is exposed as a runnable, reproducible experiment. The objective is to **characterise the design choices, trade-offs, and failure modes at every stage of the RAG pipeline under a fixed evaluation protocol**, and to make the entire survey reproducible through YAML-driven configuration and thirteen experiment notebooks on real datasets.Designed to be the retrieval-augmented generation companion to the broader LLM engineering survey series, this repository makes four main contributions:
 
-### 1.2 Objective and Research Gap
-
-The objective is to **characterise the design choices, trade-offs, and failure modes at every stage of the RAG pipeline under a fixed evaluation protocol**, and to make the entire survey reproducible through YAML-driven configuration and thirteen experiment notebooks on real datasets.
-
-**Research Gap:** Existing RAG references either describe stages in isolation or ship ad-hoc implementations without a unified factory interface, shared datasets, fixed evaluation metrics, or side-by-side comparisons of distance metrics and retrieval strategies. No workbench places four loader families, six splitters, four embedding providers, two vector stores, four retrieval strategies, nine prompt templates, and eleven evaluation metrics on the same reproducible footing. This repository fills that gap with a survey-as-an-artefact implementation in which every stage is isolated behind a factory interface and exercised on real corpora.
-
-### 1.3 Contributions
-
-1. A unified implementation across four loader families, six splitter strategies, four embedding providers, two vector stores, four retrieval strategies, nine prompt templates, and eleven evaluation metrics — all behind uniform factory interfaces.
-2. A side-by-side comparison of distance metrics (cosine, inner product, L2) on both FAISS and Chroma.
-3. A structured evaluation framework based on the **RAG Triad** (Context Relevance, Faithfulness, Answer Relevance) plus ranking metrics (Hit@K, MRR, nDCG) and semantic metrics (BERTScore, NLI, perplexity).
-4. A fully reproducible engineering pipeline: YAML-driven orchestration, secrets separated from configuration, a RAG pipeline facade, and a Makefile-driven build path.
-5. Thirteen experiment notebooks on real datasets (arXiv abstracts, Drake lyrics, resume corpus), each answering a specific design question.
-6. An explicit attribution, licensing, and dual-use statement for the datasets, models, and code.
+* **Unified implementation:** A modular codebase spanning four loader families, six splitter strategies, four embedding providers, two vector stores, four retrieval strategies, nine prompt templates, and eleven evaluation metrics.
+* **Distance metric comparison:** A side-by-side evaluation of cosine, inner product, and L2 distance metrics on both FAISS and Chroma.
+* **Structured evaluation framework:** Comprehensive benchmarking based on the RAG Triad (Context Relevance, Faithfulness, Answer Relevance), ranking metrics (Hit@K, MRR, nDCG), and semantic metrics (BERTScore, NLI, perplexity).
+* **Reproducible engineering pipeline:** End-to-end reproducibility featuring secrets separated from configuration, a RAG pipeline facade, and a Makefile-driven build path.
 
 ---
 
