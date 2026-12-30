@@ -205,8 +205,8 @@ Both stores are exposed through the same vector store builder and loader interfa
 **How it works.** Four strategies are implemented and compared side-by-side:
 
 * **Similarity** — top-K by cosine; use as a baseline with high precision.
-* **MMR** — $\operatorname{argmax}[\lambda \cdot \operatorname{sim}(d, q) - (1 - \lambda) \cdot \max \operatorname{sim}(d, d')]$; use for diversity to avoid redundant chunks.
-* **Score threshold** — keep all with $\operatorname{sim} \ge \tau$; use for quality over quantity.
+* **MMR** — $\arg\max[\lambda \cdot \mathrm{sim}(d, q) - (1 - \lambda) \cdot \max \mathrm{sim}(d, d')]$; use for diversity to avoid redundant chunks.
+* **Score threshold** — keep all with $\mathrm{sim} \ge \tau$; use for quality over quantity.
 * **Metadata filter** — pre-filter, then top-K; use for hard constraints (date, author, source).
 
 The retriever builder maps a configuration dictionary to the right LangChain retriever — no branching logic in the notebooks.
